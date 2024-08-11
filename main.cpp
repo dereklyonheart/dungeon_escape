@@ -36,11 +36,11 @@ int main()
                 cout << endl;
                 cout << "You awake in a dark space. As your senses begin to return, you feel the cold stone on the ground you lie..." << endl;
                 cout << endl;
-                cout << "You struggle to recall how you got there without luck...you look around the room..." << endl;
-                cout << "It's no use, you can't see a thing, but, very faintly you hear something that sounds like breathing." << endl;
-                cout << "You consider calling out for help, but instinct stops you...there's something not right about this place." << endl;
-                cout << "It feels almost as if the strength is leaving your body, you feel weaker with each passing second." << endl;
-                cout << "One thing is very clear, you must get out before it's too late, but if only you could see..." << endl;
+                cout << "You struggle to recall how you got there without luck. You attempt look around the room..." << endl;
+                cout << "It's no use, you can't see a thing. You hear a low rumble accompanied by a faint breeze of damp and mildew." << endl;
+                cout << "You begin to call out for help, but instinct stops you...there's something not right about this place." << endl;
+                cout << endl;
+                cout << "You are not welcome here." << endl;
                 g.startGame(h);
 
             }

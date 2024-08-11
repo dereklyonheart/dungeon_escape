@@ -9,6 +9,7 @@ class Space1: public Space
     private:
         int foundArmor;
         int foundSecretRoom;
+        int firstVisit;
 
     public:
         Space1();
@@ -25,12 +26,19 @@ class Space1: public Space
             return foundSecretRoom;
         }
 
+        int getFirstVisit() {
+            return firstVisit;
+        }
+
         //set
         void setFoundArmor(int fnd) {
             foundArmor = fnd;
         }
         void setFoundSecretRoom(int fnd) {
             foundSecretRoom = fnd;
+        }
+        void setFirstVisit(int fv) {
+            firstVisit = fv;
         }
 
 };

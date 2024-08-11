@@ -24,9 +24,9 @@ void Game::generateDungeon()   {
     start->setRight(one);
 
     one->setLeft(start);
-    one->setDown(two); //WAS two, NULL for test
+    one->setDown(two);
     one->setUp(NULL);
-    one->setRight(three); //WAS three, NULL for test
+    one->setRight(three);
 
     two->setLeft(NULL);
     two->setDown(NULL);

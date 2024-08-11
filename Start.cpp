@@ -39,7 +39,7 @@ void Start::enterSpace(Hero* &hero) {
             leaveSpace(hero);
             if (hero->getLocation()!=0) {
                 return;
-            }else{}
+            }
         }
         else if (userInput == 3) {
             hero->viewInventory();
@@ -60,11 +60,18 @@ void Start::searchSpace(Hero* &hero) {
     if(hero->getHasTorch() == 0)
     {
         cout << endl;
-        cout << "You search around you in the dark..." << endl;
-        cout << "To your horror, you find the remains of what appears to be a human..." << endl;
+        cout << "You fumble around in the dark, coming upon a mass slumped against the wall." << endl;
+        cout << "To your horror, you feel the course texture of rust and the protrusion of bone." << endl;
         cout << "It seems you were not the first person to come here, and apparently they were more prepared than you." << endl;
+        cout << "Your hand grasps around a dense metal rod, smooth and unscathed by rust . Without warning, a flame bursts from the end." << endl;
+        cout << "For a moment, you feel weaker as the warmth drains from your hand with an icy bite. The dim unnatural flame grows a bit brighter." << endl;
+        hero -> setStrength(hero->getStrength() - 1);
+        cout << endl;
         cout << "You found a torch!" << endl;
-        cout << "You continue to search the body in the better lighting, and find a folded piece of parchment..." << endl;
+        cout << endl;
+        cout << "You now look down upon the lost soul. No signs of flesh remain and the armor crumbles at a mere touch." << endl;
+        cout << "You continue to search the body in the better lighting. You find a folded parchment. It too defies its apparent age." << endl;
+        cout << endl;
         cout << "You found a map!" << endl;
         torch = new InventoryItem("Torch",1,1);
         hero->addInventory(torch);
@@ -79,7 +86,6 @@ void Start::searchSpace(Hero* &hero) {
         cout << endl;
         cout << "You find nothing of interest here..." << endl;
     }
-    return;
 }
 
 void Start::leaveSpace(Hero* &hero)

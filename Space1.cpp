@@ -16,6 +16,7 @@ using std::streamsize;
 Space1::Space1() {
     setFoundArmor(0);
     setFoundSecretRoom(0);
+    setFirstVisit(0);
 }
 
 Space1::~Space1() {
@@ -30,9 +31,10 @@ void Space1::enterSpace(Hero* &hero) {
         cout << "Light...you need light..." << endl;
     }
     else {
+        hero->setStrength(hero->getStrength() - 1 );
         cout << endl;
-        cout << "You enter a hallway. The arched walls all around you seem to be crumbling. You feel a draft but can't discern the source." << endl;
-        cout << "The draft steadily comes and goes, and your mind begins to play tricks on you, you could almost swear you hear the sound of breathing get louder..." << endl;
+        cout << "You enter a hallway. The arched walls all around you seem to be crumbling." << endl;
+        cout << endl;
     }
     while(1) {
         cout << endl;
@@ -51,13 +53,20 @@ void Space1::enterSpace(Hero* &hero) {
             leaveSpace(hero);
             if (hero->getLocation()!=1) {
                 return;
-            }else{}
+            }
         }
         else if (userInput == 3) {
             hero->viewInventory();
         }
         else if ((userInput ==4) && (hero->getHasMap()==1)) {
             hero->readMap();
+            if (getFoundSecretRoom() == 0) {
+                cout << "You study the map and begin to doubt it. It shows a chamber below, but you see none." << endl;
+            }
+            if (getFirstVisit() == 0) {
+                setFirstVisit(1);
+                cout << "To your bewilderment, as you are about to give up on the map, a haphazard cross fades into existence on the parchment on one of the chambers. First bright crimson then fading to the sickly color of dried blood." << endl;
+            }
         }
         else if(userInput==4) {
             cout << "You don't have a map...are you feeling okay?" << endl;
@@ -74,9 +83,9 @@ void Space1::searchSpace(Hero* &hero) {
         cout << "You search around you in the dark..." << endl;
         cout << "If this keeps up, you will get hopelessly lost" << endl;
     }
-    else if(getFoundArmor() == 0 && getFoundSecretRoom() == 0){
+    else if(getFoundArmor() == 0){
         cout << endl;
-        cout << "You find the remains of what once looked like a soldier" << endl;
+        cout << "You find the remains of what once looked like a soldier." << endl;
         cout << "His appearance is strange, he is wearing a style of armor you've never seen before." << endl;
         cout << "You feel the heft of the plate in your hands. It is old, but the steel is strong." << endl;
         cout << "You begin to take the armor, anything to feel safe. As you disturb this man's cruel resting place, you feel a small vial in his pocket." << endl;
@@ -103,18 +112,13 @@ void Space1::searchSpace(Hero* &hero) {
             cout << ". ";
             sleep_for(seconds(1));
             cout << "**CRACK!**" << endl;
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "White hot agony sears across your skull. Then pitch black as your vision fails you. Thoughts give way to panic. You begin to slip out of consciousness..." << endl;
             cout << "It feels like the ground is moving beneath you...until a surge of adrenaline returns your senses. The ground IS MOVING!" << endl;
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Your weight has collapsed part of the floor you were standing on, the adjacent stone of the arched wall piles on top of you." << endl;
             cout << "You begin to slide into the opening. You claw at the ground but your strength still has not returned..." << endl;
             cout << "You resign yourself to your fate as slide into the abyss. " << endl;
-            sleep_for(seconds(2));
             cout << "10 feet? " << endl;
-            sleep_for(seconds(2));
             cout << "20 feet? " << endl;
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "You slam hard into the ground, but rather than fatal stone you feel something brittle snap and crunch beneath you." << endl;
             cout << "Searing pain shoots through your leg but you quickly realize it is not broken. A rusty blade has pierced your thigh. You pull it out with wincing breath." << endl;
             cout << "The gash is deep, but glancing. It is not fatal, but will fester if left untreated too long." << endl;
